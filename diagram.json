@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-lcd2004", "id": "lcd1", "top": -318.44, "left": 112, "attrs": {} },
+    { "type": "wokwi-ds1307", "id": "rtc1", "top": 81, "left": 460.9, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -151.2,
+      "left": -65.4,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "lcd1:K", "rtc1:GND", "black", [ "v153.6", "h124.8" ] ],
+    [ "uno:GND.3", "rtc1:GND", "black", [ "v67.7", "h253", "v-172.8" ] ],
+    [ "lcd1:A", "rtc1:5V", "red", [ "v192", "h86.3", "v19.2" ] ],
+    [ "uno:5V", "rtc1:5V", "red", [ "v115.7", "h233.6", "v-201.6" ] ],
+    [ "bz1:2", "uno:8", "red", [ "v48", "h201.2" ] ],
+    [ "bz1:1", "uno:GND.1", "black", [ "v57.6", "h134.4" ] ],
+    [ "lcd1:E", "uno:6", "green", [ "v0" ] ],
+    [ "lcd1:RS", "uno:7", "green", [ "v67.2", "h9.9" ] ],
+    [ "lcd1:D4", "uno:5", "green", [ "v115.2", "h-19.2" ] ],
+    [ "lcd1:D5", "uno:4", "green", [ "v115.2", "h0.1" ] ],
+    [ "lcd1:D6", "uno:3", "green", [ "v124.8", "h-19" ] ],
+    [ "lcd1:D7", "uno:2", "green", [ "v134.4", "h-9.3" ] ],
+    [ "uno:A4", "rtc1:SDA", "green", [ "v77.3", "h195.6", "v-144" ] ],
+    [ "uno:A5", "rtc1:SCL", "green", [ "v67.7", "h195.7", "v-124.8" ] ]
+  ],
+  "dependencies": {}
+}
